@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5jyjryg2edt3"]
+
+[ext_resource type="Script" uid="uid://co0njthelw2ju" path="res://Main.cs" id="1_ig7tw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0xm2m"]
+font_size = 48
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(436, 74)
+
+[node name="ui" type="CanvasLayer" parent="."]
+
+[node name="heads" type="Button" parent="ui"]
+offset_left = 193.0
+offset_top = 259.0
+offset_right = 411.0
+offset_bottom = 390.0
+text = "Heads"
+
+[node name="score" type="Label" parent="ui"]
+offset_left = 436.0
+offset_top = 74.0
+offset_right = 658.0
+offset_bottom = 172.0
+text = "Win!"
+label_settings = SubResource("LabelSettings_0xm2m")
+horizontal_alignment = 1
+
+[node name="tails" type="Button" parent="ui"]
+offset_left = 641.0
+offset_top = 258.0
+offset_right = 841.0
+offset_bottom = 398.0
+text = "Tails"
+
+[connection signal="pressed" from="ui/heads" to="." method="onHeadsPressed"]
+[connection signal="pressed" from="ui/tails" to="." method="onTailsPressed"]
