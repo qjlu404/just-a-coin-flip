@@ -26,15 +26,8 @@ public partial class Main : Node2D
 	{
 		var result = calculatedOddsCoinFlip(choice);
 		var label = GetNode<Label>("ui/score");
-		switch (result)
-		{
-			case true:
-			label.Text = "Heads";
-			break;
-			case false:
-			label.Text = "Tails";
-			break;
-		}
+
+		label.Text = result ? "Heads" : "Tails";
 	}
 
 	public void onHeadsPressed()
